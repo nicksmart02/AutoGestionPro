@@ -23,7 +23,7 @@
     if (error) {
       let msg = error.message;
       try { const j = await error.context.json(); msg = j.error || j.message || msg; } catch (e) { /* corps non JSON */ }
-      if (/Failed to send a request|FunctionsFetchError/i.test(msg)) msg = `Fonction serveur « ${name} » injoignable. A-t-elle été déployée ? (voir Guide d'installation)`;
+      if (/Failed to send a request|FunctionsFetchError|function was not found|NOT_FOUND/i.test(msg) || (error.context && error.context.status === 404)) msg = `Fonction serveur « ${name} » injoignable. A-t-elle été déployée ? (voir Guide d'installation)`;
       throw new Error(msg);
     }
     if (data && data.error) throw new Error(data.error);
@@ -63,7 +63,10 @@
       if (res.error && /invalid login credentials/i.test(res.error.message)) {
         // Migration transparente des comptes créés avec l'ancienne version (v3)
         let mig = null;
-        try { mig = await fn('legacy-login', { login, password }); } catch (e) { /* pas de compte hérité */ }
+        try { mig = await fn('legacy-login', { login, password }); } catch (e) {
+          // Fonction non déployée : le dire clairement plutôt que « mot de passe incorrect »
+          if (/injoignable/i.test(e.message)) throw new Error(`${e.message} Les comptes de l'ancienne version ne peuvent pas se connecter sans elle.`);
+        }
         if (mig && mig.migrated && mig.email) res = await client().auth.signInWithPassword({ email: mig.email, password });
       }
       if (res.error) {
