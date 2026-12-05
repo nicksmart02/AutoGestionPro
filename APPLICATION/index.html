@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AutoGarage Pro — Gestion de garage & de flotte</title>
+  <meta name="description" content="AutoGarage Pro : gestion complète de garage automobile et de flotte de transport — entrées/sorties de véhicules, paiements, voyages, chauffeurs, camions, dépenses et rapports.">
+  <meta name="theme-color" content="#0B1628">
+  <meta name="application-name" content="AutoGarage Pro">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AutoGarage">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="google-site-verification" content="2rAMKm8HbcB5t1lwecYvdAZlyPjvP0fw613DR3fcv08">
+  <meta property="og:title" content="AutoGarage Pro">
+  <meta property="og:description" content="Gérez votre garage et votre flotte, du bureau comme du téléphone.">
+  <meta property="og:image" content="icons/icon-512.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+  <script>try{if(localStorage.getItem('agp_theme')==='dark')document.documentElement.classList.add('pre-dark')}catch(e){}</script>
+  <style>html.pre-dark body{background:#0A111E}</style>
+</head>
+<body>
+  <noscript><p style="padding:24px">AutoGarage Pro nécessite JavaScript pour fonctionner.</p></noscript>
+
+  <!-- Écran de chargement -->
+  <div class="boot" id="boot"><img src="icons/logo.svg" alt="AutoGarage Pro"></div>
+
+  <!-- ================= Écran de connexion ================= -->
+  <section class="auth" id="screen-login" hidden>
+    <div class="auth-hero">
+      <div class="brand">
+        <img src="icons/logo.svg" alt="">
+        <div><div class="brand-name">AutoGarage<b>PRO</b></div><div class="brand-sub">Garage · Flotte · Transport</div></div>
+      </div>
+      <div>
+        <h1>Votre garage et votre flotte, <em>parfaitement maîtrisés.</em></h1>
+        <p>Suivez chaque véhicule de l'entrée à la sortie, encaissez vos paiements, planifiez vos voyages et pilotez vos dépenses — sur ordinateur comme sur téléphone, même hors connexion.</p>
+        <div class="hero-feats">
+          <div class="hero-feat" data-ic="car">Entrées & sorties tracées</div>
+          <div class="hero-feat" data-ic="banknote">Paiements & factures</div>
+          <div class="hero-feat" data-ic="route">Voyages & chauffeurs</div>
+          <div class="hero-feat" data-ic="chart">Rapports & export Excel</div>
+        </div>
+      </div>
+      <div class="hero-foot">© <span class="yr"></span> AutoGarage Pro · Tous droits réservés</div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="brand"><img src="icons/logo.svg" alt=""><div><div class="brand-name">AutoGarage<b>PRO</b></div><div class="brand-sub">Système de gestion</div></div></div>
+        <h2>Connexion</h2>
+        <p class="lead">Entrez vos identifiants pour accéder à votre espace.</p>
+        <div class="auth-msg" id="login-msg" role="alert"></div>
+        <form id="login-form" novalidate autocomplete="on">
+          <div class="field">
+            <label for="l-user">Identifiant ou email</label>
+            <div class="input-icon"><span data-ic="user"></span><input class="input" id="l-user" name="username" autocomplete="username" placeholder="ex. admin" required></div>
+          </div>
+          <div class="field">
+            <label for="l-pass">Mot de passe</label>
+            <div class="input-icon"><span data-ic="lock"></span><input class="input has-eye" id="l-pass" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+              <button type="button" class="eye-btn" data-eye="l-pass" aria-label="Afficher le mot de passe"></button></div>
+          </div>
+          <div class="row between" style="margin:-2px 0 18px">
+            <label class="check" style="border:0;padding:0;background:none"><input type="checkbox" id="l-remember"> Rester connecté</label>
+          </div>
+          <button class="btn btn-primary btn-block btn-lg" id="login-btn" type="submit"><span data-ic="login"></span> Se connecter</button>
+        </form>
+        <div class="demo-hint" id="demo-hint" hidden></div>
+        <div class="auth-alt" id="mode-box">
+          <div>Où sont enregistrées vos données ?</div>
+          <div class="mode-switch" role="tablist">
+            <button type="button" data-mode="cloud"><span data-ic="cloud"></span> Cloud</button>
+            <button type="button" data-mode="local"><span data-ic="device"></span> Cet appareil</button>
+          </div>
+          <div class="muted" id="mode-desc" style="font-size:12px;margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Premier démarrage (mode local) ================= -->
+  <section class="auth" id="screen-setup" hidden>
+    <div class="auth-hero">
+      <div class="brand"><img src="icons/logo.svg" alt=""><div><div class="brand-name">AutoGarage<b>PRO</b></div><div class="brand-sub">Premier démarrage</div></div></div>
+      <div>
+        <h1>Bienvenue ! <em>Prêt en 1 minute.</em></h1>
+        <p>En mode « Cet appareil », vos données restent sur ce poste et l'application fonctionne sans Internet. Vous pouvez à tout moment exporter une sauvegarde.</p>
+      </div>
+      <div class="hero-foot">© <span class="yr"></span> AutoGarage Pro</div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-card">
+        <h2>Démarrer</h2>
+        <p class="lead">Découvrez l'application avec des données d'exemple, ou créez directement votre compte administrateur.</p>
+        <button class="btn btn-dark btn-block btn-lg" id="setup-demo" type="button"><span data-ic="sparkles"></span> Explorer la démonstration</button>
+        <div class="section-lbl" style="margin:22px 0 14px">ou créer mon garage</div>
+        <div class="auth-msg" id="setup-msg" role="alert"></div>
+        <form id="setup-form" novalidate>
+          <div class="field"><label for="s-name">Nom complet</label><input class="input" id="s-name" autocomplete="name" required></div>
+          <div class="grid-2">
+            <div class="field"><label for="s-user">Identifiant</label><input class="input" id="s-user" autocomplete="username" required></div>
+            <div class="field"><label for="s-email">Email (facultatif)</label><input class="input" id="s-email" type="email" autocomplete="email"></div>
+          </div>
+          <div class="field"><label for="s-pass">Mot de passe</label>
+            <div class="input-icon"><span data-ic="lock"></span><input class="input has-eye" id="s-pass" type="password" autocomplete="new-password" required><button type="button" class="eye-btn" data-eye="s-pass" aria-label="Afficher"></button></div>
+            <span class="hint">8 caractères minimum, avec lettres et chiffres.</span></div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit"><span data-ic="check"></span> Créer mon compte administrateur</button>
+        </form>
+        <div class="auth-alt"><button class="btn btn-ghost btn-sm" type="button" data-back-login><span data-ic="arrow-left"></span> Retour à la connexion</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Inscription sur invitation ================= -->
+  <section class="auth" id="screen-register" hidden>
+    <div class="auth-hero">
+      <div class="brand"><img src="icons/logo.svg" alt=""><div><div class="brand-name">AutoGarage<b>PRO</b></div><div class="brand-sub">Invitation</div></div></div>
+      <div><h1>Vous avez été <em>invité(e)</em> à rejoindre l'équipe.</h1><p>Choisissez votre identifiant et votre mot de passe : ils vous serviront à chaque connexion.</p></div>
+      <div class="hero-foot">© <span class="yr"></span> AutoGarage Pro</div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="brand"><img src="icons/logo.svg" alt=""><div><div class="brand-name">AutoGarage<b>PRO</b></div><div class="brand-sub">Création de compte</div></div></div>
+        <div id="reg-loading" class="row"><span class="spinner dark"></span> Vérification de l'invitation…</div>
+        <div id="reg-invalid" hidden>
+          <h2>Lien invalide</h2>
+          <div class="auth-msg show" id="reg-invalid-msg"></div>
+          <button class="btn btn-secondary btn-block" type="button" data-back-login>Aller à la connexion</button>
+        </div>
+        <div id="reg-done" hidden>
+          <h2>Compte créé 🎉</h2>
+          <div class="auth-msg ok show">Votre compte est prêt. Connectez-vous avec l'identifiant et le mot de passe choisis.</div>
+          <button class="btn btn-primary btn-block btn-lg" type="button" data-back-login><span data-ic="login"></span> Se connecter</button>
+        </div>
+        <form id="reg-form" novalidate hidden>
+          <h2>Bonjour <span id="reg-name"></span></h2>
+          <p class="lead">Invitation pour <b id="reg-email"></b> — rôle <b id="reg-role"></b>.</p>
+          <div class="auth-msg" id="reg-msg" role="alert"></div>
+          <div class="field"><label for="r-user">Identifiant</label><div class="input-icon"><span data-ic="user"></span><input class="input" id="r-user" autocomplete="username" placeholder="lettres, chiffres, . _ -" required></div></div>
+          <div class="field"><label for="r-pass">Mot de passe</label><div class="input-icon"><span data-ic="lock"></span><input class="input has-eye" id="r-pass" type="password" autocomplete="new-password" required><button type="button" class="eye-btn" data-eye="r-pass" aria-label="Afficher"></button></div><span class="hint">8 caractères minimum, avec lettres et chiffres.</span></div>
+          <div class="field"><label for="r-pass2">Confirmer le mot de passe</label><div class="input-icon"><span data-ic="lock"></span><input class="input has-eye" id="r-pass2" type="password" autocomplete="new-password" required><button type="button" class="eye-btn" data-eye="r-pass2" aria-label="Afficher"></button></div></div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit"><span data-ic="check"></span> Créer mon compte</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Application ================= -->
+  <div class="shell" id="app" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+      <a class="brand" href="#/dashboard"><img src="icons/logo.svg" alt=""><div><div class="brand-name">AutoGarage<b>PRO</b></div><div class="brand-sub" id="sb-company">Gestion de garage</div></div></a>
+      <nav class="sb-scroll" id="nav"></nav>
+      <div class="sb-user">
+        <div class="avatar" id="sb-av">?</div>
+        <div style="min-width:0"><div class="nm" id="sb-name">—</div><div class="rl" id="sb-role">—</div></div>
+        <button class="btn btn-icon sm" id="sb-logout" title="Se déconnecter" aria-label="Se déconnecter"><span data-ic="logout"></span></button>
+      </div>
+    </aside>
+    <div class="sb-backdrop" id="sb-backdrop"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="btn btn-ghost btn-icon tb-menu" id="tb-menu" aria-label="Ouvrir le menu"><span data-ic="menu"></span></button>
+        <div class="tb-title"><h1 id="tb-title">Tableau de bord</h1><div class="crumb" id="tb-crumb"></div></div>
+        <div class="tb-search input-icon"><span data-ic="search"></span><input class="input" id="tb-search" type="search" placeholder="Rechercher un véhicule, une plaque, un client…" aria-label="Recherche"></div>
+        <div class="tb-actions">
+          <button class="btn btn-icon xl-btn" id="tb-excel" title="Exporter cette page en Excel" aria-label="Exporter en Excel" hidden><span data-ic="excel"></span></button>
+          <button class="btn btn-icon hide-xs" id="tb-refresh" title="Actualiser les données" aria-label="Actualiser"><span data-ic="refresh"></span></button>
+          <div class="user-chip" id="tb-user" title="Mon compte"><div class="avatar" id="tb-av">?</div><div class="txt"><div class="nm" id="tb-name">—</div><div class="rl" id="tb-role">—</div></div></div>
+        </div>
+      </header>
+      <div class="mode-banner" id="mode-banner" hidden></div>
+      <main class="content" id="page" tabindex="-1"></main>
+      <footer class="footer">
+        <span>© <span class="yr"></span> <b>AutoGarage Pro</b> — Tous droits réservés.</span>
+        <span id="footer-meta"></span>
+      </footer>
+    </div>
+
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Navigation rapide"></nav>
+    <div class="fab-wrap" id="fab-wrap" hidden>
+      <div class="fab-menu" id="fab-menu" hidden></div>
+      <button class="fab" id="fab"><span id="fab-ic"></span><span class="lbl" id="fab-lbl"></span></button>
+    </div>
+  </div>
+
+  <div id="toasts" aria-live="polite"></div>
+  <div id="print-root"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="vendor/supabase.js" defer></script>
+  <script src="vendor/xlsx.full.min.js" defer></script>
+  <script src="js/backend-local.js" defer></script>
+  <script src="js/backend-cloud.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/pages/dashboard.js" defer></script>
+  <script src="js/pages/vehicles.js" defer></script>
+  <script src="js/pages/billing.js" defer></script>
+  <script src="js/pages/fleet.js" defer></script>
+  <script src="js/pages/expenses.js" defer></script>
+  <script src="js/pages/reports.js" defer></script>
+  <script src="js/pages/activity.js" defer></script>
+  <script src="js/pages/admin.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

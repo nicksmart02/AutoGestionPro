@@ -1,0 +1,14 @@
+LICENCE PROPRIÉTAIRE — AutoGarage Pro
+
+Copyright (c) 2026 [Raison sociale de l'éditeur]. Tous droits réservés.
+
+Le présent logiciel, son code source, sa documentation, sa marque et son logo sont la propriété
+exclusive de [Raison sociale de l'éditeur]. Toute reproduction, représentation, modification,
+distribution ou exploitation, totale ou partielle, sans autorisation écrite préalable est interdite,
+sauf dans les limites d'un contrat de licence ou de prestation conclu avec l'éditeur.
+
+Composants tiers inclus, soumis à leurs propres licences :
+- @supabase/supabase-js 2.45.4 — licence MIT
+- SheetJS Community Edition 0.20.3 — licence Apache 2.0
+- Police Plus Jakarta Sans (Google Fonts) — SIL Open Font License 1.1
+- Police JetBrains Mono (Google Fonts) — SIL Open Font License 1.1
