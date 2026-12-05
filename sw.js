@@ -1,5 +1,5 @@
 /* AutoGarage Pro — Service Worker : fonctionnement hors connexion */
-const VERSION = 'agp-v4.0.0';
+const VERSION = 'agp-v4.0.1';
 const CORE = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/config.js', './js/icons.js', './js/utils.js', './js/backend-local.js', './js/backend-cloud.js', './js/store.js', './js/app.js',
