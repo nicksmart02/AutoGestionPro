@@ -36,6 +36,9 @@ Deno.serve(async (req) => {
       const { data: list } = await sb.auth.admin.listUsers({ page: 1, perPage: 1000 });
       const found = list?.users?.find((x) => (x.email || '').toLowerCase() === email);
       if (!found) throw error;
+      // Ce compte Auth est déjà relié à un autre profil : on ne touche à rien
+      const { data: owner } = await sb.from('app_users').select('id').eq('auth_id', found.id).maybeSingle();
+      if (owner && owner.id !== u.id) return json(req, NO);
       authId = found.id;
       await sb.auth.admin.updateUserById(authId, { password });
     } else authId = created.user!.id;
