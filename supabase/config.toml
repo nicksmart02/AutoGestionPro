@@ -1,0 +1,14 @@
+# AutoGarage Pro — configuration Supabase CLI (extrait utile au déploiement des fonctions)
+# Les fonctions appelées AVANT connexion n'exigent pas de jeton utilisateur.
+[functions.accept-invitation]
+verify_jwt = false
+
+[functions.legacy-login]
+verify_jwt = false
+
+# Ces deux fonctions vérifient elles-mêmes que l'appelant est administrateur.
+[functions.send-invitation]
+verify_jwt = true
+
+[functions.admin-users]
+verify_jwt = true
