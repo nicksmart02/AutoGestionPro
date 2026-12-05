@@ -1,7 +1,7 @@
 // AutoGarage Pro — utilitaires communs aux Edge Functions (Deno)
 import { createClient, SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
 
-const ALLOWED = (Deno.env.get('ALLOWED_ORIGINS') || '*').split(',').map((s) => s.trim()).filter(Boolean);
+const ALLOWED = (Deno.env.get('ALLOWED_ORIGINS') || '*').split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean);
 
 export function cors(req: Request): Record<string, string> {
   const origin = req.headers.get('origin') || '';
